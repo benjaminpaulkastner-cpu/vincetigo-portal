@@ -10,8 +10,9 @@
       "migrations_dir": "migrations"
     }
   ],
+  "assets": { "directory": "./", "run_worker_first": ["/api/*", "/admin/*"] },
   "vars": {
     "PLAID_ENV": "sandbox",
-    "PUBLIC_APP_URL": "http://127.0.0.1:5502"
+    "PUBLIC_APP_URL": "http://127.0.0.1:8787"
   }
 }

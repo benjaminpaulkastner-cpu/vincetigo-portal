@@ -15,3 +15,12 @@ CLOUDFLARE_WORKERS.md
 .assetsignore
 WOEIJF
 untitled folder/
+.dev.vars*
+.git*/
+.vscode/
+lib/
+tests/
+scripts/
+migrations/
+wrangler.local.jsonc
+*.md

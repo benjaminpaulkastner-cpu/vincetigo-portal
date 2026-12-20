@@ -32,14 +32,18 @@ app.options(/.*/, cors());
 app.use(express.json());
 
 app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'resident-portal', 'index.html'));
+  res.sendFile(path.join(__dirname, 'index.html'));
 });
 
 app.get('/api/test-unit', (req, res) => {
   res.json(testData);
 });
 
-app.use(express.static(__dirname));
+app.use('/assets', express.static(path.join(__dirname, 'assets')));
+app.use('/resident-portal', express.static(path.join(__dirname, 'resident-portal')));
+for (const page of ['privacy.html', 'terms.html']) {
+  app.get('/' + page, (req, res) => res.sendFile(path.join(__dirname, page)));
+}
 
 const PLAID_CLIENT_ID = process.env.PLAID_CLIENT_ID;
 const PLAID_SECRET = process.env.PLAID_SECRET;

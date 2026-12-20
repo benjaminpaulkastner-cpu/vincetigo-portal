@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/assets/shield.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/montserrat.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <meta name="robots" content="noindex,nofollow">
+  <title>My account | Vincetigo</title>
+  <link rel="stylesheet" href="/resident-portal/account.css">
+  <script defer src="/resident-portal/payments.js"></script>
+  <script defer src="/resident-portal/account.js"></script>
+</head>
+<body class="account">
+  <header class="topbar"><div class="wrap">
+    <a class="brand" href="/" aria-label="Vincetigo home"><img width="43" height="50" src="/assets/shield.svg" alt=""><span>Vincetigo<small>Property Management</small></span></a>
+    <nav aria-label="Account"><a href="/">Home</a><button type="button" onclick="logout()">Sign out</button></nav>
+  </div></header>
+  <div class="wrap">
+  <p id="account-status" role="status">Verifying your account…</p>
+    <main id="view-portal" class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full hidden">
+    <div id="portal-success-banner" class="hidden mb-4 flex items-center gap-3 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-100">
+
+      <span id="portal-success-banner-text">Resident access confirmed.</span>
+    </div>
+
+    <div class="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-indigo-400">Vincetigo</span>
+        <h1 class="text-2xl font-black text-white mt-0.5">Resident Portal</h1>
+        <p id="resident-unit-label" class="text-xs text-zinc-400">Unit 3B • Address undisclosed, Philadelphia</p>
+      </div>
+      <div class="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+        <button onclick="switchTab('payment-tab')" id="tab-btn-payment" class="w-full sm:w-auto min-h-11 px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-lg bg-indigo-600 text-white shadow-lg shadow-indigo-600/20 transition">
+          Billing & Transfers
+        </button>
+        <button onclick="switchTab('maintenance-tab')" id="tab-btn-maintenance" class="w-full sm:w-auto min-h-11 px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-lg bg-surface text-zinc-300 border border-surfaceBorder hover:bg-zinc-800 transition">
+          Maintenance Operations
+        </button>
+      </div>
+    </div>
+
+    <!-- TAB 1: PAYMENTS & BILLING -->
+    <section id="payment-tab" class="tab-content active space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="md:col-span-2 bg-surface rounded-xl border border-surfaceBorder p-6 shadow-xl flex flex-col justify-between">
+          <div class="space-y-1">
+            <span id="balance-label" class="text-xs font-bold uppercase tracking-wider text-zinc-400">Security deposit</span>
+            <div class="text-4xl font-black text-white tracking-tight" id="portal-balance">$1,200.00</div>
+            <p class="text-xs text-amber-400 flex items-center gap-1.5 pt-1">
+               Standard due date on the 1st of the month
+            </p>
+          </div>
+
+          <div class="pt-6 border-t border-surfaceBorder flex flex-wrap gap-3 items-center">
+            <button id="rent-payment-link" type="button" data-payment-unit="unit-3b" data-payment-purpose="deposit" onclick="openResidentPayment(this)" class="w-full sm:w-auto min-h-11 inline-flex justify-center items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider shadow-lg shadow-indigo-600/20 transition">
+
+              <span id="rent-payment-label">Pay Security Deposit ($1,200)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-surface rounded-xl border border-surfaceBorder p-6 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -top-12 -right-12 w-28 h-28 bg-indigo-600/10 rounded-full blur-2xl"></div>
+          <div>
+            <div class="w-8 h-8 rounded-lg bg-indigo-600/20 text-indigo-400 border border-indigo-500/30 flex items-center justify-center mb-3">
+
+            </div>
+            <h3 class="font-bold text-white text-sm">Secure Online Payments</h3>
+            <p class="text-xs text-zinc-400 mt-1 leading-relaxed">
+              Payments are handled on a Stripe-hosted Payment Link. Bank linking and automatic debits are unavailable on this static page.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Ledger -->
+      <div class="bg-surface rounded-xl border border-surfaceBorder shadow-xl overflow-hidden">
+        <div class="p-5 border-b border-surfaceBorder flex justify-between items-center">
+          <h2 class="font-bold text-white text-sm">Sample Payment Activity</h2>
+          <span class="text-xs text-zinc-400">Sample payment history</span>
+        </div>
+        <div class="divide-y divide-surfaceBorder text-sm">
+          <div class="p-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full bg-emerald-950/60 border border-emerald-500/30 text-emerald-400 flex items-center justify-center">
+
+              </div>
+              <div>
+                <p class="font-medium text-white">Monthly Rent - Settled</p>
+                <p class="text-xs text-zinc-400">Aug 1, 2026 • Sample card payment</p>
+              </div>
+            </div>
+            <div class="text-right">
+              <p class="font-semibold text-white">$2,150.00</p>
+              <span class="text-xs text-emerald-400 font-mono">REC-8841</span>
+            </div>
+          </div>
+          <div class="p-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full bg-emerald-950/60 border border-emerald-500/30 text-emerald-400 flex items-center justify-center">
+
+              </div>
+              <div>
+                <p class="font-medium text-white">Monthly Rent - Settled</p>
+                <p class="text-xs text-zinc-400">Jul 1, 2026 • Sample card payment</p>
+              </div>
+            </div>
+            <div class="text-right">
+              <p class="font-semibold text-white">$2,150.00</p>
+              <span class="text-xs text-emerald-400 font-mono">REC-7210</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: RESIDENT MAINTENANCE TRACKER -->
+    <section id="maintenance-tab" class="tab-content space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="w-full max-w-md mx-auto lg:max-w-none bg-surface rounded-xl border border-surfaceBorder p-4 sm:p-6 shadow-xl">
+          <h2 class="font-bold text-white text-sm mb-1">Preview a repair request</h2>
+          <p class="text-xs text-zinc-400 mb-4">This demonstration logs requests in this browser only; it does not notify dispatch.</p>
+
+          <form id="maintenance-form" onsubmit="handleTenantSubmit(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-zinc-300 mb-1">Category</label>
+              <select id="ticket-category" class="h-11 w-full min-w-0 text-base sm:text-sm border border-surfaceBorder rounded-lg px-3 py-2 bg-obsidian text-zinc-200 focus:border-indigo-500 focus:outline-none">
+                <option value="Plumbing">Plumbing (Leak, Drain, Toilet)</option>
+                <option value="HVAC / Climate">HVAC / Heating / Cooling</option>
+                <option value="Electrical">Electrical / Fixtures</option>
+                <option value="Appliance">Kitchen Appliance</option>
+                <option value="Structural">Doors / Locks / Windows</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-zinc-300 mb-1">Priority</label>
+              <select id="ticket-priority" class="h-11 w-full min-w-0 text-base sm:text-sm border border-surfaceBorder rounded-lg px-3 py-2 bg-obsidian text-zinc-200 focus:border-indigo-500 focus:outline-none">
+                <option value="Standard" selected>Standard Service</option>
+                <option value="Urgent">Urgent Priority (Water/Heat Outage)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-zinc-300 mb-1">Issue Summary</label>
+              <input id="ticket-title" type="text" placeholder="e.g. Master bathroom faucet dripping" required class="w-full text-xs border border-surfaceBorder rounded-lg p-2.5 bg-obsidian text-zinc-200 placeholder-zinc-600 focus:border-indigo-500 focus:outline-none">
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-zinc-300 mb-1">Access Notes & Details</label>
+              <textarea id="ticket-desc" rows="3" placeholder="Provide detail and let us know if management has entry permission..." required class="w-full text-xs border border-surfaceBorder rounded-lg p-2.5 bg-obsidian text-zinc-200 placeholder-zinc-600 focus:border-indigo-500 focus:outline-none"></textarea>
+            </div>
+
+            <p>For a repair, contact <a href="mailto:ben@vincetigo.com">ben@vincetigo.com</a> directly.</p>
+            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold uppercase tracking-wider py-2.5 rounded-lg text-xs shadow-lg shadow-indigo-600/20 transition">
+              Save sample request
+            </button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-2 bg-surface rounded-xl border border-surfaceBorder shadow-xl flex flex-col">
+          <div class="p-5 border-b border-surfaceBorder flex justify-between items-center">
+            <div>
+              <h2 class="font-bold text-white text-sm">Active Resident Tickets</h2>
+              <p class="text-xs text-zinc-400">Demo ticket status saved in this browser</p>
+            </div>
+            <span id="tenant-ticket-count" class="bg-indigo-950/80 border border-indigo-500/30 text-indigo-400 text-xs font-bold px-2.5 py-1 rounded-full">2 Active</span>
+          </div>
+
+          <div id="tenant-tickets-container" class="divide-y divide-surfaceBorder p-2 overflow-y-auto max-h-[500px]">
+            <!-- Dynamic Tickets Loaded Here -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= VIEW 3: OPERATOR BACKEND ADMIN CONSOLE ================= -->
+  <main id="view-admin" class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full hidden">
+    <!-- Admin Header & KPI Bar -->
+    <div class="mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider bg-rose-950/70 border border-rose-500/40 text-rose-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping"></span>
+          Vincetigo · Admin
+        </div>
+        <h1 class="text-2xl font-black text-white mt-2">Maintenance Operations & Ticket Dispatch</h1>
+        <p class="text-xs text-zinc-400">Manage work orders and assign contractors.</p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button onclick="resetDemoData()" class="px-3 py-2 text-xs font-bold uppercase tracking-wider rounded-lg bg-zinc-900 border border-surfaceBorder text-zinc-400 hover:text-rose-400 transition">
+          Reset Data
+        </button>
+        <button onclick="logout()" class="px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-lg bg-indigo-600 text-white shadow-lg shadow-indigo-600/20 transition">
+          Exit Admin
+        </button>
+      </div>
+    </div>
+
+    <!-- Admin KPI Stat Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-8">
+      <div class="bg-surface rounded-xl border border-surfaceBorder p-4">
+        <span class="text-xs font-semibold text-zinc-400">Total Work Orders</span>
+        <p class="text-2xl font-black text-white mt-1" id="stat-total">0</p>
+      </div>
+      <div class="bg-surface rounded-xl border border-surfaceBorder p-4">
+        <span class="text-xs font-semibold text-amber-400">Awaiting Dispatch</span>
+        <p class="text-2xl font-black text-white mt-1" id="stat-pending">0</p>
+      </div>
+      <div class="bg-surface rounded-xl border border-surfaceBorder p-4">
+        <span class="text-xs font-semibold text-indigo-400">In Progress / Assigned</span>
+        <p class="text-2xl font-black text-white mt-1" id="stat-progress">0</p>
+      </div>
+      <div class="bg-surface rounded-xl border border-surfaceBorder p-4">
+        <span class="text-xs font-semibold text-emerald-400">Completed & Closed</span>
+        <p class="text-2xl font-black text-white mt-1" id="stat-completed">0</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 xl:grid-cols-[1.25fr_0.75fr] gap-6 mb-8">
+      <div class="bg-surface rounded-xl border border-surfaceBorder shadow-xl overflow-hidden">
+        <div class="p-5 border-b border-surfaceBorder flex items-center justify-between gap-3">
+          <h2 class="font-bold text-white text-base">Portfolio preview · saved on this device</h2>
+          <span id="admin-listing-count" class="text-[10px] uppercase tracking-[0.18em] text-zinc-500">0 active</span>
+        </div>
+        <div id="admin-listings-container" class="divide-y divide-surfaceBorder max-h-[360px] overflow-y-auto"></div>
+      </div>
+
+      <div class="bg-surface rounded-xl border border-surfaceBorder shadow-xl overflow-hidden">
+        <div class="p-5 border-b border-surfaceBorder">
+          <h2 class="font-bold text-white text-base">Add Listing</h2>
+        </div>
+        <form id="admin-listing-form" class="p-5 space-y-4">
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-400 mb-2">Property title</label>
+            <input id="new-listing-title" type="text" placeholder="e.g. Walnut Square Condo" class="w-full bg-obsidian border border-surfaceBorder rounded-lg px-3 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:border-indigo-500 focus:outline-none" required>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-400 mb-2">Price</label>
+              <input id="new-listing-price" type="text" placeholder="$2,100/mo" class="w-full bg-obsidian border border-surfaceBorder rounded-lg px-3 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:border-indigo-500 focus:outline-none" required>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-400 mb-2">Beds</label>
+              <input id="new-listing-beds" type="number" min="0" value="2" class="w-full bg-obsidian border border-surfaceBorder rounded-lg px-3 py-2.5 text-sm text-zinc-100 focus:border-indigo-500 focus:outline-none" required>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-400 mb-2">Baths</label>
+              <input id="new-listing-baths" type="number" min="0" step="0.5" value="2" class="w-full bg-obsidian border border-surfaceBorder rounded-lg px-3 py-2.5 text-sm text-zinc-100 focus:border-indigo-500 focus:outline-none" required>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-400 mb-2">Sqft</label>
+              <input id="new-listing-sqft" type="number" min="0" value="1200" class="w-full bg-obsidian border border-surfaceBorder rounded-lg px-3 py-2.5 text-sm text-zinc-100 focus:border-indigo-500 focus:outline-none" required>
+            </div>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-400 mb-2">Description</label>
+            <textarea id="new-listing-description" rows="4" placeholder="Short property overview..." class="w-full bg-obsidian border border-surfaceBorder rounded-lg px-3 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:border-indigo-500 focus:outline-none" required></textarea>
+          </div>
+          <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold uppercase tracking-wider px-4 py-3 rounded-lg transition">
+            Add Listing
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Admin Ticket Table & Dispatch Editor -->
+    <div class="bg-surface rounded-xl border border-surfaceBorder shadow-xl overflow-hidden">
+      <div class="p-5 border-b border-surfaceBorder flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <h2 class="font-bold text-white text-base">Master Maintenance Work Order Queue</h2>
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-zinc-400">Filter:</span>
+          <select id="admin-filter" onchange="renderAdminTickets()" class="text-xs bg-obsidian border border-surfaceBorder rounded-lg px-3 py-1.5 text-zinc-300 focus:outline-none focus:border-indigo-500">
+            <option value="all">All Statuses</option>
+            <option value="open">Open Only</option>
+            <option value="Completed">Completed Only</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="divide-y divide-surfaceBorder" id="admin-tickets-container">
+        <!-- Rendered by JavaScript -->
+      </div>
+    </div>
+  </main>
+
+  </div>
+  <footer><div class="wrap footer-in">
+    <a class="brand" href="/" aria-label="Vincetigo home"><img width="43" height="50" src="/assets/shield.svg" alt=""><span>Vincetigo<small>Property Management</small></span></a>
+    <nav aria-label="Footer"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="mailto:ben@vincetigo.com">Email support</a></nav>
+    <p>© 2026 Vincetigo Property Management LLC<span>Equal Housing Opportunity</span></p>
+  </div></footer>
+</body>
+</html>

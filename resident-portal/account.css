@@ -1,0 +1,48 @@
+.hidden,.tab-content{display:none!important}
+.tab-content.active{display:block!important}
+.account{display:flex;flex-direction:column;min-height:100svh}
+body>.wrap{padding-block:48px;flex:1}
+#account-status:not(:empty){padding:18px 0;color:var(--purple)}
+main{font-size:14px}
+h1{font-size:clamp(32px,4vw,54px);margin:10px 0}
+h2,h3{font-size:21px;margin:0 0 10px;letter-spacing:-.025em}
+h4{font-size:16px;margin:10px 0}
+p{color:var(--muted);line-height:1.7}
+p a{color:var(--purple);text-decoration:underline}
+main button{padding:10px 15px;border-radius:8px;background:var(--purple);color:white;font:650 13px/1.5 Montserrat,Arial,sans-serif;min-height:43px}
+main button:hover{background:#382368}
+main button[aria-pressed=false]{background:#eae4f5;color:#382368}
+main button[title="Delete work order"]{color:#872543;background:#ffdfeb}
+main input,main select,main textarea{font:500 14px/1.5 Montserrat,Arial,sans-serif;width:100%;margin-top:6px;min-width:0;max-width:100%}
+main textarea{resize:vertical;border:1px solid #ccc8d3;border-radius:8px;padding:12px}
+main label,input+button{margin-top:13px}
+main form button{margin-top:18px}
+main .flex{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.justify-between{justify-content:space-between}
+main .flex-grow{flex:1 1 260px;min-width:0}
+main .grid{display:grid;gap:22px;grid-template-columns:repeat(2,minmax(0,1fr))}
+main>.grid,section>.grid,.mb-8{margin-bottom:24px}
+main form .grid{gap:10px}
+main .bg-surface:not(button){background:white;border-radius:15px;box-shadow:0 3px 12px #2920400a;border:1px solid var(--edge);padding:25px;overflow-wrap:anywhere}
+#portal-balance{font-size:44px;font-weight:760;letter-spacing:-.05em;line-height:1.25}
+#rent-payment-link{margin-top:20px}
+.p-4,.p-5,.p-6{padding-block:14px}
+main .divide-y>div+div,main .border-b{border-top:1px solid #edeaf0}
+main .w-8:empty,main .w-8:has(>i){display:none}
+main .pt-2,.mt-4{margin-top:14px}
+main .text-xs{font-size:13px;color:var(--muted)}
+main button.text-xs{color:white}
+main .font-bold{font-weight:700}
+main .uppercase{font-weight:700;letter-spacing:.065em;font-size:11px;text-transform:uppercase}
+main .text-rose-400{color:#8e2947}
+main .text-emerald-400{color:#107660}
+main .text-2xl[id^=stat]{font-size:32px;color:var(--ink)}
+#admin-listings-container{max-height:530px;overflow:auto}
+#admin-listings-container .relative{position:relative;width:72px}
+#admin-listings-container img{width:100%;height:70px;border-radius:6px}
+#admin-listings-container .absolute{position:absolute;min-height:24px;width:24px;top:0;right:0;padding:2px;background:#8c2436}
+#admin-listings-container input{flex:1 1 130px}
+#admin-tickets-container select{flex:1 1 150px}
+#admin-tickets-container>div{padding-block:24px}
+@media(min-width:980px){#view-admin>.grid:first-of-type{grid-template-columns:repeat(4,1fr)}#payment-tab>.grid{grid-template-columns:1.6fr 1fr}}
+@media(max-width:750px){main .grid{grid-template-columns:1fr}main .bg-surface:not(button){padding:18px}main .flex{gap:10px}nav{gap:15px}main .mb-8{align-items:flex-start}}

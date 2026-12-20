@@ -1,4 +1,6 @@
 import { cors } from 'hono/cors';
+import { guestLogin, guestRoutes, guestSession } from './lib/guest.mjs';
+import { GUEST_EMAIL } from './lib/square.mjs';
 import { Hono } from 'hono';
 
 const app = new Hono();
@@ -52,6 +54,8 @@ app.use('*', async (c, next) => cors({
   allowMethods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
   allowHeaders: ['Content-Type', 'Authorization'],
 })(c, next));
+
+guestRoutes(app);
 
 function requireBinding(env, name) {
   const value = env[name];
@@ -291,13 +295,14 @@ app.get('/api/health', (c) => c.json({ ok: true, message: 'Vincetigo Cloudflare 
 
 app.post('/api/login', async (c) => {
   try {
-    const body = await c.req.json();
+    const body = await c.req.json().catch(() => null);
     const email = typeof body?.email === 'string' ? body.email.trim().toLowerCase() : '';
     const password = typeof body?.password === 'string' ? body.password : '';
     if (!email || email.length > 254 || !password || password.length > 256) {
       return c.json({ error: 'Email and password are required.' }, 400);
     }
 
+    if (email === GUEST_EMAIL) return await guestLogin(c, password, verifyPassword);
     const db = getDatabase(c.env);
     /** @type {UserRecord | null} */
     const user = await db.prepare('SELECT id, email, password_hash, role FROM users WHERE email = ?')
@@ -340,11 +345,17 @@ app.post('/api/login', async (c) => {
       user: { id: user.id, email: user.email, role: user.role },
     });
   } catch (error) {
-    return jsonError(c, error);
+    return c.json({ error: 'Sign-in is temporarily unavailable. Please try again.' }, 503);
   }
 });
 
-app.get('/api/auth/me', requireAuthenticatedUser, (c) => {
+app.get('/api/auth/me', async (c, next) => {
+  if (!c.req.header('Authorization')) {
+    const user = await guestSession(c);
+    if (user) return c.json({ user });
+  }
+  return requireAuthenticatedUser(c, next);
+}, (c) => {
   const user = c.get('sessionUser');
   return c.json({ user: { id: user.id, email: user.email, role: user.role } });
 });
@@ -360,6 +371,7 @@ app.post('/api/admin/users', async (c) => {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
       return c.json({ error: 'A valid email address is required.' }, 400);
     }
+    if (email === GUEST_EMAIL) return c.json({ error: 'This address is reserved for sandbox testing.' }, 409);
     if (password.length < 12 || password.length > 256) {
       return c.json({ error: 'Password must be between 12 and 256 characters.' }, 400);
     }
@@ -493,7 +505,7 @@ app.get('/api/plaid-status', async (c) => {
   }
 });
 
-app.get('/api/test-unit', (c) => c.json({
+app.get('/api/test-unit', requireAdmin, (c) => c.json({
   property: {
     address: 'Undisclosed',
     monthlyRent: 2150.00,
@@ -588,7 +600,7 @@ const redirectAdminDispatch = (c) => c.redirect('/resident-portal/?view=admin-di
 app.get('/admin/dispatch', redirectAdminDispatch);
 app.get('/admin/dispatch/', redirectAdminDispatch);
 
-app.post('/api/charge-rent', async (c) => {
+app.post('/api/charge-rent', requireAdmin, async (c) => {
   try {
     const body = await c.req.json();
     const amount = Number(body.amount || 215000);

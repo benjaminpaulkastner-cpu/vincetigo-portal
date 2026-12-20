@@ -1,0 +1,8 @@
+body>main{max-width:820px;width:89%;margin:60px auto}
+main h1{font-size:clamp(37px,5vw,68px)}
+main h2{font-size:23px;letter-spacing:-.02em;margin:36px 0 10px}
+main li+li{margin-top:12px}
+main p,li{color:var(--muted);line-height:1.8}
+main a{color:var(--purple);text-decoration:underline}
+main a:first-child{font-weight:660}
+main strong{color:var(--ink)}
