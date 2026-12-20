@@ -1,0 +1,20 @@
+# Vincetigo site imagery
+
+The public site uses original illustrations of Philadelphia housing. They are not verified photos of the advertised units. Keep the image disclosure visible until each illustration is replaced with a listing photo.
+
+| File | Use |
+| --- | --- |
+| [rowhouses.webp](assets/rowhouses.webp) | Homepage, resident sign-in and test billing |
+| [spruce.webp](assets/spruce.webp) | Center City interior |
+| [loft.webp](assets/loft.webp) | Fishtown interior |
+| [fairmount.webp](assets/fairmount.webp) | Fairmount interior |
+
+The illustrations were created with ChatGPT’s built-in image generator. The site uses local WebP exports. The [shield](assets/shield.svg) follows the existing Vincetigo artwork. Montserrat is served locally under the [SIL Open Font License](assets/Montserrat-OFL.txt). The founder portrait comes from the existing site.
+
+## Rowhouses prompt
+
+Create one ultra wide 2.35:1 landscape editorial architectural photograph, for a Philadelphia residential property management homepage. Image only, NO typography, no graphic design, no UI, no logos, absolutely no lettering. Photorealistic, premium and inviting. Across the RIGHT 60 percent a striking row of historic red-brick Philadelphia townhouses at beautiful blue hour, seen at a slight angle from the opposite sidewalk, authentic restored black projecting bay windows, intricate black cornices, limestone lintels, dark stone front steps with wrought iron railings, warm interior light spilling through tall windows and warm brass entrance lanterns, a few potted plants. A small variation in facades; one two-story high projecting bay above steps is the hero, just to the right of center. Keep the architectural lines straight and proportions accurate. Trees with deep green leaves hanging from the top, lavender evening sky glimpsed above. Left 40 percent should be a naturally much darker tree canopy and receding shadowy street perspective with the soft glow of a streetlamp through leaves, negative space for overlaying text later. Frame close enough to see rich textures and beautiful details. Editorial style, sophisticated rich navy blue and muted violet twilight tones contrasted against restrained amber pools of warm light, crisp masonry detail, realistic glass reflections, cinematic yet natural color, no artificial HDR. Avoid pedestrians, cars, flags, signs, addresses, power lines, shopfronts, high rises, towers, paths of traffic, text or watermark. This is a single edge-to-edge photograph.
+
+## Interiors prompt
+
+An art-directed real estate photography triptych composed of three equal-width precisely aligned VERTICAL panels side by side with absolutely NO seams, borders, frames, lettering or margins. Format of complete triptych: 3:1 wide panoramic rectangle, composed of three SQUARE photographs. These are three separate photographs of three different Philadelphia apartment interiors for a luxury housing website, for the three separate listing thumbnails. Each individual third must have its own centered composition. Beautiful natural late-afternoon soft sunlight, architectural digest editorial style, restrained, realistic and warm home design with cream and warm oatmeal textile, black accents, walnut and natural oak, no people, no typography. LEFT THIRD: airy renovated historic townhouse living room, tall white bay sash windows looking onto leafy trees, ivory couch, antique walnut coffee table, beautiful plaster crown molding and a vintage oil painting above an ornate fireplace. CENTER THIRD: Fishtown converted loft with industrial red brick wall, striking black steel loft windows, green indoor tree, caramel leather sofa and cream area rug, modern art, books. RIGHT THIRD: Fairmount kitchen and dining room with warm sun through large windows, soft olive green shaker cabinets and warm brass hardware, white stone countertops, round oak dining table and bentwood chairs and simple white pendant light, flowers in a stone vase. All three panels are separate architectural photos. Edge to edge with boundaries at exactly 1/3 and 2/3 of width. No gutters, no black bars.

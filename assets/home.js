@@ -57,7 +57,9 @@ function applyFilters() {
   button.classList.toggle('selected', Boolean(area || beds || price));
 }
 filters.onchange = applyFilters;
-filters.onreset = () => queueMicrotask(applyFilters);
+// The reset event fires before the browser restores the select elements.
+filters.onreset = () => requestAnimationFrame(applyFilters);
+window.addEventListener('pageshow', applyFilters);
 const detail = one('#detail');
 one('.close').onclick = () => detail.close();
 detail.addEventListener('click', event => {

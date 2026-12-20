@@ -172,7 +172,7 @@ async function restore() {
   } catch {
     try { sessionStorage.removeItem(key); } catch {}
     submit.disabled = false;
-    if (params.get('guest') === '1') byId('use-guest').click();
+    if (params.get('guest') === '1' && !email.value && !password.value) byId('use-guest').click();
   }
 }
 window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
